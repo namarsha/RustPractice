@@ -14,6 +14,9 @@ fn main() {
 
     //Hashmap practice
 
+
+    //Using "get" returns an Option<T> enum. This option enum has two branches, Some(<T>, and None)
+
     let mut new_dict = HashMap::new();
 
     new_dict.insert(String::from("Blue"), 1);
@@ -25,6 +28,19 @@ fn main() {
     };
 
     println!("The score for the yellow team is: {yellow_score}");
+
+
+    let n = NewsArticle::new( String::from("Merry Christmas"), String::from( "North Pole"), String::from( "S. Clause"), String::from( "Insert content here"));
+
+    let summary = n.summarize();
+
+    println!("{summary}");
+
+    let x: SomeOtherPieceOfMedia = SomeOtherPieceOfMedia { var1: 6, var2: 7 };
+
+    let result: String = aggregate_media(x);
+
+    println!("{result}") // expect this to be "Hello World from the Summary Trait"
 
 
 
@@ -40,6 +56,7 @@ fn first_word(s: &String) -> &str {
         }
     }
     &s[..]  
+
 }
 
 
@@ -55,4 +72,55 @@ fn count_words(s: &String) -> u32 {
         }
     }
     count + 1
+}
+
+
+pub trait Summary {
+    fn summarize(&self) -> String;
+}
+
+
+pub struct NewsArticle {
+    pub headline: String,
+    pub location: String,
+    pub author: String,
+    pub content: String,
+
+}
+
+impl NewsArticle {
+    fn new(headline:String, location:String, author:String, content:String) -> NewsArticle{
+        let x = NewsArticle { headline, location, author, content };
+        return x
+    }
+}
+
+impl Summary for NewsArticle {
+    fn summarize(&self) -> String {
+        format!(
+            "{}, by {} ({})",
+            self.headline,
+            self.author,
+            self.location
+        )
+    }
+}
+
+struct SomeOtherPieceOfMedia {
+    var1: i32,
+    var2: i32,
+}
+
+impl Summary for SomeOtherPieceOfMedia {
+    fn summarize(&self) -> String {
+        String::from("hello world from the Summary Trait!")
+    }
+}
+
+fn aggregate_media(x: impl Summary) -> String {
+
+    // This function is capable of taking in any item that is capable of implementing the Summary trait! This is how we build functions
+    // that can accept many different types.
+
+    x.summarize()
 }
