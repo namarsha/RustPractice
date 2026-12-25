@@ -1,12 +1,28 @@
+use std::collections::HashMap;
+
+
 fn main() {
  
     let abe = String::from("Four score and seven years ago...");
 
     let result = first_word(&abe);
 
-    let word_count:u32 = count_words((&abe));
+    let word_count:u32 = count_words(&abe);
 
     println!("The first word is: {result}, and \n there are {word_count} words in this text.");
+
+
+    //Hashmap practice
+
+    let mut new_dict = HashMap::new();
+
+    new_dict.insert(String::from("Blue"), 1);
+    new_dict.insert(String::from("Yellow"), 3);
+
+    let yellow_score = new_dict.get("Yellow").unwrap();
+
+    println!("The score for the yellow team is: {yellow_score}");
+
 
 
 }
@@ -30,7 +46,7 @@ fn count_words(s: &String) -> u32 {
 
     let mut count:u32 = 0;
 
-    for (i, &item) in bytes.iter().enumerate() {
+    for (_i, &item) in bytes.iter().enumerate() {
         if item == b' ' {
             count = count + 1
         }
