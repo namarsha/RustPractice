@@ -19,7 +19,10 @@ fn main() {
     new_dict.insert(String::from("Blue"), 1);
     new_dict.insert(String::from("Yellow"), 3);
 
-    let yellow_score = new_dict.get("Yellow").unwrap();
+    let yellow_score = match new_dict.get("Yellow") {
+        Some(result) => result,
+        None => panic!("Oh dear, it seems we cannot find what you're looking for")
+    };
 
     println!("The score for the yellow team is: {yellow_score}");
 
