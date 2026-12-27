@@ -36,13 +36,13 @@ fn main() {
 
     println!("{summary}");
 
-    let x: SomeOtherPieceOfMedia = SomeOtherPieceOfMedia { var1: 6, var2: 7 };
+    let x: SomeOtherPieceOfMedia = SomeOtherPieceOfMedia { var1: String::from("6"), var2: String::from("7") };
 
     let result: String = aggregate_media(x);
 
-    println!("{result}") // expect this to be "Hello World from the Summary Trait"
+    println!("{result}"); // expect this to be "Hello World from the Summary Trait"
 
-
+    let z: String = x.var1;
 
 }
 
@@ -107,8 +107,8 @@ impl Summary for NewsArticle {
 }
 
 struct SomeOtherPieceOfMedia {
-    var1: i32,
-    var2: i32,
+    var1: String,
+    var2: String,
 }
 
 impl Summary for SomeOtherPieceOfMedia {
